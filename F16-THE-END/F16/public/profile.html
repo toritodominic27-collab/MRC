@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الملف الشخصي — MERAC</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --bg-left:#071224; --bg-mid:#071827; --bg-right:#00101a;
+      --accent:#38bdf8;  --muted:#b8d6e6;
+      --glass-border: rgba(255,255,255,0.08);
+      --card-bg: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      --success: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    html,body{height:100%;margin:0;font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;background: linear-gradient(120deg,var(--bg-left),var(--bg-mid) 50%,var(--bg-right));color:#e8f6ff;}
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; outline:none }
+    .topbar{position:sticky; top:0; z-index:60;backdrop-filter: blur(12px) saturate(140%);background: rgba(2,12,20,0.45);border-bottom:1px solid rgba(255,255,255,0.02);padding:10px 16px; display:flex; align-items:center; justify-content:space-between;}
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7dd3fc);display:grid;place-items:center;color:#00121a;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(8,20,30,0.6), inset 0 -6px 18px rgba(0,0,0,0.15);}
+    .site-title{ font-weight:700;color:var(--accent); font-size:1.05rem }
+    .top-actions{ display:flex; gap:8px; align-items:center; }
+    .icon-btn{background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.03); padding:8px;border-radius:10px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; justify-content:center;transition: transform .12s ease, background .12s ease;min-width:38px; min-height:38px;}
+    .icon-btn:active, .icon-btn:focus { outline: 2px solid var(--accent) }
+    .icon-btn:hover{ transform: translateY(-3px); background: rgba(56,189,248,0.12); }
+    .wrap{ max-width:1100px; margin:18px auto; padding:14px; display:grid; grid-template-columns: 1fr 380px; gap:18px; }
+    @media (max-width:980px){ .wrap{ grid-template-columns: 1fr; grid-template-rows:auto auto; padding:8px; gap:10px; } }
+    @media (max-width:650px) {.wrap{ max-width:100vw; padding:4px; }.card{ padding:8px !important }}
+    .card{background: var(--card-bg);border:1px solid var(--glass-border);border-radius:14px;padding:14px;box-shadow: 0 8px 20px rgba(0,0,0,0.28);backdrop-filter: blur(15px) saturate(140%);transition: transform .18s ease, box-shadow .18s ease;margin-bottom:8px;}
+    .card:hover{ transform: translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,0.32) }
+    .page-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+    .page-title{ font-size:1.20rem; font-weight:800; color:var(--accent) }
+    .page-desc{ color:var(--muted); font-size:0.95rem }
+    .profile-block{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .avatar { width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border:2px solid rgba(255,255,255,0.06); display:grid; place-items:center; font-weight:700; color:var(--accent); cursor:pointer; }
+    .avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .profile-meta { flex:1; min-width:150px; }
+    .meta-line { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+    .muted { color:var(--muted) }
+    .big-counter { font-size:1.2rem; font-weight:800; color:var(--accent) }
+    .sub-text{ color:var(--muted); font-size:0.92rem }
+    .withdraw-controls{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+    .input{ width:100%; padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04); color:#e8f6ff; font-size:1rem }
+    .btn-primary{ background:var(--accent); color:#00121a; border:none; padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer; box-shadow:0 6px 18px rgba(56,189,248,0.06); transition: background .13s }
+    .btn-primary:active{ background:#7dd3fc }
+    .btn-primary:disabled { background: #444f5c; color: #8cc0e2; cursor:not-allowed; }
+    .btn-ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--accent); padding:8px 12px; border-radius:10px; cursor:pointer; transition: background .13s }
+    .btn-ghost:active { background:rgba(56,189,248,0.08) }
+    .row{ display:flex; gap:10px; align-items:center; }
+    .col{ display:flex; flex-direction:column; gap:8px; }
+    .tiny { font-size:0.88rem; color:var(--muted) }
+    .tx-table{ width:100%; border-collapse:collapse; font-size:0.95rem; margin-top:8px }
+    .tx-table th, .tx-table td{ text-align:right; padding:8px; border-bottom:1px solid rgba(255,255,255,0.03) }
+    .badge{ padding:6px 8px; border-radius:8px; font-weight:700; font-size:0.82rem }
+    .pending{ background: rgba(255,206,86,0.08); color:#ffe59a }
+    .done{ background: rgba(34,197,94,0.08); color:#bff3cc }
+    .btn-invest-plan {
+      background: var(--accent);
+      color: #00121a;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow:0 6px 18px rgba(56,189,248,0.06);
+      margin-inline-start: 10px;
+      font-size: 0.98rem;
+      transition: background .13s;
+    }
+    .btn-invest-plan:hover,.btn-invest-plan:focus { background: #7dd3fc; }
+    .btn-invest-plan i { color: var(--accent); background: #e0f6ff1a; border-radius: 7px; padding: 2px 3px; font-size: 1.1em; display: inline-flex;align-items: center;justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#00121a" /><path d="M6 12h5l2 5 3-10" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="site-title" id="siteTitle">MERAC</div>
+        <div class="tiny" id="siteSubtitle">سحب الأرباح • TRC20</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="langToggle" title="تبديل اللغة"><i data-lucide="globe"></i></button>
+      <button class="icon-btn" id="backBtn" title="العودة"><i data-lucide="arrow-right"></i></button>
+    </div>
+  </div>
+  <main class="wrap" role="main">
+    <section class="card" aria-labelledby="pageTitle">
+      <div class="page-head">
+        <div>
+          <div id="pageTitle" class="page-title">سحب الأرباح</div>
+          <div class="page-desc" id="withdrawDesc"></div>
+        </div>
+        <div class="tiny" id="withdrawWarn">تأكد من عنوان TRC20 قبل الإرسال — الأخطاء غير قابلة للاسترجاع</div>
+      </div>
+      <!-- Profile & Plan -->
+      <div class="profile-block">
+        <div class="avatar" id="avatarEl" title="تغيير الصورة">
+          <i data-lucide="user"></i>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-line">
+            <div style="font-weight:800;font-size:1.05rem" id="userName">تحميل...</div>
+            <div class="muted tiny">• ID: <strong id="accountId">MRC-00000</strong></div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap" id="planArea"></div>
+        </div>
+      </div>
+      <div class="withdraw-controls">
+        <div class="card" style="padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <div class="sub-text" id="withdrawDay">سحب يوم واحد من الخطة</div>
+              <div style="font-weight:800;font-size:1.2rem" id="singleAmount">--</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="requestWithdraw" class="btn-primary"><i data-lucide="wallet"></i>&nbsp;<span id="withdrawBtnTxt">طلب سحب</span></button>
+              <button id="simReferral" class="btn-ghost"><i data-lucide="link"></i></button>
+            </div>
+          </div>
+          <div style="margin-top:12px" class="tiny muted" id="withdrawRule">انقر على زر "طلب سحب" للانتقال إلى صفحة السحب المتقدمة</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:10px; padding:12px">
+        <table class="tx-table" aria-label="سجل السحوبات">
+          <thead>
+            <tr>
+              <th id="tableDate">التاريخ</th>
+              <th id="tableType">النوع</th>
+              <th id="tableAmount">المبلغ</th>
+              <th id="tableStatus">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <aside></aside>
+  </main>
+  <div class="modal-wrap" id="confirmModal" role="dialog" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Modal للرسائل -->
+  <div id="messageModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:var(--card-bg);border:1px solid var(--glass-border);border-radius:14px;padding:20px;max-width:400px;margin:20px;">
+      <h3 id="modalTitle" style="color:var(--accent);margin:0 0 10px 0;"></h3>
+      <p id="modalMessage" style="color:var(--muted);margin-bottom:20px;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="modalClose" class="btn-ghost">إغلاق</button>
+        <button id="modalAction" class="btn-primary" style="display:none;">انتقال</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ترجمة عربي/انجليزي
+    const i18n = {
+      ar: {
+        siteTitle: "MERAC",
+        siteSubtitle: "سحب الأرباح • TRC20",
+        userPlan: "الخطة الحالية",
+        noPlan: "لا توجد خطة استثمار",
+        investBtn: "خطط الاستثمار",
+        planMeta: (profit) => profit ? `ربح يومي: ${profit} USDT` : "",
+        withdrawDay: "سحب يوم واحد من الخطة",
+        withdrawBtn: "طلب سحب",
+        withdrawRule: "",
+        addressInput: "أدخل عنوان TRC20 الخاص بك",
+        addrHint: "العنوان غير صحيح — تأكد أنه يبدأ بحرف T ويدعم TRC20.",
+        feesFixed: "رسوم ثابتة",
+        feesPercent: "رسوم نسبة",
+        netAmount: "المبلغ الصافي المتوقع",
+        accEarnings: "الأرباح المتراكمة",
+        accDays: days => `${days} يوم`,
+        singleAmount: amt => amt ? `${amt} USDT` : "--",
+        planInvest: "خطط الاستثمار",
+        back: "العودة",
+        lang: "English",
+        withdrawHistory: "سحب الأرباح",
+        tableDate: "التاريخ",
+        tableType: "النوع",
+        tableAmount: "المبلغ",
+        tableStatus: "الحالة",
+        referralRequired: "مطلوب إحالة",
+        referralMessage: "لإتمام السحب القادم، يجب إحالة شخص يسجل ويشترك في خطتك أو أعلى منها.",
+        goToTeam: "إحالة الآن"
+      },
+      en: {
+        siteTitle: "MERAC",
+        siteSubtitle: "Profit Withdrawal • TRC20",
+        userPlan: "Current Plan",
+        noPlan: "No investment plan",
+        investBtn: "Investment Plans",
+        planMeta: (profit) => profit ? `Daily Profit: ${profit} USDT` : "",
+        withdrawDay: "Withdraw one day's profit",
+        withdrawBtn: "Request Withdrawal",
+        withdrawRule: "",
+        addressInput: "Enter your TRC20 address",
+        addrHint: "Invalid address — must start with T and support TRC20.",
+        feesFixed: "Fixed Fee",
+        feesPercent: "Percent Fee",
+        netAmount: "Expected Net Amount",
+        accEarnings: "Accumulated Profits",
+        accDays: days => `${days} days`,
+        singleAmount: amt => amt ? `${amt} USDT` : "--",
+        planInvest: "Investment Plans",
+        back: "Back",
+        lang: "العربية",
+        withdrawHistory: "Withdraw Profits",
+        tableDate: "Date",
+        tableType: "Type",
+        tableAmount: "Amount",
+        tableStatus: "Status",
+        referralRequired: "Referral Required",
+        referralMessage: "To continue withdrawing, you must refer someone who subscribes to your plan level or higher.",
+        goToTeam: "Refer Now"
+      }
+    };
+    let currentLang = localStorage.getItem('merac_lang') || 'ar';
+    let state = {
+      id: '',
+      email: '',
+      plan: 'VIP_0',
+      trc20: '',
+      dayCounter: 0,
+      pendingReferralGate: false,
+      canWithdraw: false,
+      dailyProfit: 0,
+      nextEligibleAt: null
+    };
+
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('siteTitle').textContent = t.siteTitle;
+      document.getElementById('siteSubtitle').textContent = t.siteSubtitle;
+      document.getElementById('pageTitle').textContent = t.withdrawHistory;
+      document.getElementById('withdrawDesc').textContent = "";
+      document.getElementById('withdrawWarn').textContent = currentLang === 'ar' ? 'تأكد من عنوان TRC20 قبل الإرسال — الأخطاء غير قابلة للاسترجاع'
+        : 'Ensure your TRC20 address is correct — mistakes are irreversible.';
+      document.getElementById('withdrawDay').textContent = t.withdrawDay;
+      document.getElementById('withdrawBtnTxt').textContent = t.withdrawBtn;
+      document.getElementById('withdrawRule').textContent = t.withdrawRule;
+      document.getElementById('addressInput').textContent = t.addressInput;
+      const feesFixedEl = document.getElementById('feesFixed');
+      const feesPercentEl = document.getElementById('feesPercent');
+      const netAmountEl = document.getElementById('netAmount');
+      
+      if (feesFixedEl) feesFixedEl.textContent = t.feesFixed;
+      if (feesPercentEl) feesPercentEl.textContent = t.feesPercent;
+      if (netAmountEl) netAmountEl.textContent = t.netAmount;
+      document.getElementById('tableDate').textContent = t.tableDate;
+      document.getElementById('tableType').textContent = t.tableType;
+      document.getElementById('tableAmount').textContent = t.tableAmount;
+      document.getElementById('tableStatus').textContent = t.tableStatus;
+      document.getElementById('langToggle').innerHTML = `<i data-lucide="globe"></i>`;
+      document.getElementById('langToggle').title = t.lang;
+    }
+
+    async function loadUserData() {
+      try {
+        const response = await fetch('/api/me');
+        if (response.ok) {
+          const userData = await response.json();
+          state = { ...state, ...userData };
+          console.log('تم تحميل بيانات المستخدم بنجاح:', userData);
+          console.log('البريد الإلكتروني:', userData.email);
+          console.log('الاسم المعروض:', userData.email ? userData.email.split('@')[0] : 'غير محدد');
+        } else {
+          console.warn('فشل في تحميل بيانات المستخدم، الحالة:', response.status);
+          // في حالة عدم تسجيل الدخول، عرض بيانات افتراضية
+          if (response.status === 401) {
+            state = {
+              id: '00000',
+              email: 'guest@example.com',
+              plan: 'VIP_0',
+              trc20: '',
+              dayCounter: 0,
+              pendingReferralGate: false,
+              canWithdraw: false,
+              dailyProfit: 0,
+              nextEligibleAt: null
+            };
+            console.log('تم تعيين بيانات افتراضية للزائر');
+          } else {
+            console.error('خطأ في تحميل البيانات');
+          }
+        }
+      } catch (error) {
+        console.error('خطأ في تحميل بيانات المستخدم:', error);
+        // في حالة عدم وجود جلسة، إعادة توجيه للصفحة الرئيسية
+        console.log('إعادة توجيه للصفحة الرئيسية...');
+        window.location.href = '/';
+      }
+    }
+
+    function renderPlanBlock() {
+      const t = i18n[currentLang];
+      const planArea = document.getElementById('planArea');
+      if (!planArea) return;
+      
+      planArea.innerHTML = '';
+      if (state.plan && state.plan !== "VIP_0") {
+        // لديه خطة
+        const planName = document.createElement('div');
+        planName.className = "big-counter";
+        planName.textContent = state.plan;
+        const planMeta = document.createElement('div');
+        planMeta.className = "muted tiny";
+        planMeta.textContent = t.planMeta(state.dailyProfit);
+        planArea.appendChild(planName);
+        planArea.appendChild(planMeta);
+      } else {
+        // لا توجد خطة
+        const noPlan = document.createElement('div');
+        noPlan.className = "big-counter";
+        noPlan.textContent = t.noPlan;
+        // زر الانتقال لخطط الاستثمار
+        const investBtn = document.createElement('button');
+        investBtn.className = "btn-invest-plan";
+        investBtn.type = "button";
+        investBtn.innerHTML = `<i data-lucide="layers"></i>${t.investBtn}`;
+        investBtn.onclick = ()=> window.location.href = "plan.html?lang=" + currentLang;
+        planArea.appendChild(noPlan);
+        planArea.appendChild(investBtn);
+      }
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      const t = i18n[currentLang];
+      const userNameEl = document.getElementById('userName');
+      const accountIdEl = document.getElementById('accountId');
+      const singleAmountEl = document.getElementById('singleAmount');
+      const requestWithdrawEl = document.getElementById('requestWithdraw');
+      const feeFixedEl = document.getElementById('feeFixed');
+      const feePercentEl = document.getElementById('feePercent');
+      const feeNetEl = document.getElementById('feeNet');
+      
+      // التحقق من وجود العناصر قبل تحديثها
+      const displayName = state.email ? state.email.split('@')[0] : 'مستخدم';
+      console.log('عرض اسم المستخدم:', displayName, 'من البريد:', state.email);
+      console.log('معرف المستخدم:', state.id);
+      
+      if (userNameEl) {
+        userNameEl.textContent = displayName;
+        console.log('تم تحديث اسم المستخدم في العنصر');
+      }
+      if (accountIdEl) {
+        const accountId = `MRC-${state.id?.toString().padStart(5, '0') || '00000'}`;
+        accountIdEl.textContent = accountId;
+        console.log('تم تحديث معرف الحساب:', accountId);
+      }
+      
+      renderPlanBlock();
+      
+      if (state.plan && state.plan !== "VIP_0" && state.dailyProfit > 0) {
+        if (singleAmountEl) singleAmountEl.textContent = t.singleAmount ? t.singleAmount(state.dailyProfit.toFixed(2)) : `${state.dailyProfit.toFixed(2)} USDT`;
+        if (feeFixedEl) feeFixedEl.textContent = '0.5 USDT';
+        if (feePercentEl) feePercentEl.textContent = '1%';
+        const net = Math.max(0, state.dailyProfit - (0.5 + state.dailyProfit * 0.01));
+        if (feeNetEl) feeNetEl.textContent = net.toFixed(2) + " USDT";
+      } else {
+        if (singleAmountEl) singleAmountEl.textContent = "--";
+        if (feeFixedEl) feeFixedEl.textContent = '--';
+        if (feePercentEl) feePercentEl.textContent = '--';
+        if (feeNetEl) feeNetEl.textContent = '--';
+      }
+
+      // تحديث حالة زر السحب
+      if (requestWithdrawEl) {
+        if (!state.canWithdraw) {
+          requestWithdrawEl.disabled = true;
+          if (state.plan === "VIP_0") {
+            requestWithdrawEl.textContent = "اشترك في خطة أولاً";
+          } else if (state.pendingReferralGate) {
+            requestWithdrawEl.textContent = "مطلوب إحالة";
+          } else if (state.nextEligibleAtISO) {
+            const nextTime = new Date(state.nextEligibleAtISO);
+            const now = new Date();
+            if (nextTime > now) {
+              const hoursLeft = Math.ceil((nextTime - now) / (1000 * 60 * 60));
+              requestWithdrawEl.textContent = `متاح بعد ${hoursLeft}ح`;
+            }
+          }
+        } else {
+          requestWithdrawEl.disabled = false;
+          requestWithdrawEl.textContent = t.withdrawBtn;
+        }
+      }
+
+      // عرض معلومات إضافية للتطوير
+      console.log('حالة المستخدم الكاملة:', {
+        id: state.id,
+        email: state.email,
+        plan: state.plan,
+        canWithdraw: state.canWithdraw,
+        pendingReferralGate: state.pendingReferralGate,
+        dailyProfit: state.dailyProfit,
+        dayCounter: state.dayCounter,
+        displayName: state.email ? state.email.split('@')[0] : 'غير محدد'
+      });
+    }
+
+    function showModal(title, message, showAction = false, actionText = '', actionCallback = null) {
+      const modal = document.getElementById('messageModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalAction = document.getElementById('modalAction');
+      
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      
+      if (showAction && actionText && actionCallback) {
+        modalAction.style.display = 'inline-block';
+        modalAction.textContent = actionText;
+        modalAction.onclick = actionCallback;
+      } else {
+        modalAction.style.display = 'none';
+      }
+      
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('messageModal').style.display = 'none';
+    }
+
+    
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      lucide.createIcons();
+      applyLang();
+      
+      // تحميل بيانات المستخدم
+      await loadUserData();
+      renderAll();
+      
+      // زر العودة يعمل
+      const backBtn = document.getElementById('backBtn');
+      if (backBtn) backBtn.onclick = () => history.back();
+      
+      // زر اللغة يعمل ويبدل اللغة
+      const langToggle = document.getElementById('langToggle');
+      if (langToggle) {
+        langToggle.onclick = function(){
+          currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+          localStorage.setItem('merac_lang', currentLang);
+          applyLang();
+          renderAll();
+        };
+      }
+
+      // زر السحب - انتقال لصفحة السحب
+      const requestWithdraw = document.getElementById('requestWithdraw');
+      if (requestWithdraw) {
+        requestWithdraw.onclick = () => {
+          window.location.href = 'withdraw.html';
+        };
+      }
+
+      // إغلاق المودال
+      const modalClose = document.getElementById('modalClose');
+      if (modalClose) modalClose.onclick = closeModal;
+
+      
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (toast) {
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 2000);
+      }
+    }
+  </script>
+</body>
+</html>
